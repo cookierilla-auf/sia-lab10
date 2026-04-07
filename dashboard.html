@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northwind OS Dashboard</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+    
+    <style>
+        /* RETRO 90s STYLING */
+        body { background-color: #008080; font-family: 'Tahoma', 'MS Sans Serif', sans-serif; padding: 20px; margin: 0; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1200px; margin: 0 auto 20px auto; }
+        .full-width { grid-column: 1 / -1; }
+        .win95-window { background: #c0c0c0; padding: 3px; border-top: 2px solid #dfdfdf; border-left: 2px solid #dfdfdf; border-right: 2px solid #000000; border-bottom: 2px solid #000000; box-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+        .title-bar { background: #000080; color: white; padding: 4px 8px; font-weight: bold; font-size: 14px; display: flex; justify-content: space-between; margin-bottom: 10px; letter-spacing: 1px; }
+        .title-bar-buttons { display: flex; gap: 2px; }
+        .title-bar-btn { background: #c0c0c0; border-top: 1px solid #dfdfdf; border-left: 1px solid #dfdfdf; border-right: 1px solid #000; border-bottom: 1px solid #000; width: 16px; height: 16px; font-size: 10px; font-weight: bold; line-height: 14px; text-align: center; cursor: pointer; color: black; }
+        .chart-content { padding: 10px; background: white; margin: 3px; border: 1px solid #808080;}
+        :root { --fc-border-color: #808080; --fc-page-bg-color: #ffffff; --fc-today-bg-color: #000080; }
+        .fc .fc-button-primary { background-color: #c0c0c0 !important; color: black !important; border-top: 2px solid #dfdfdf !important; border-left: 2px solid #dfdfdf !important; border-right: 2px solid #000 !important; border-bottom: 2px solid #000 !important; border-radius: 0 !important; text-transform: uppercase; font-size: 12px !important; font-weight: bold; }
+        .fc .fc-button-primary:active, .fc .fc-button-primary.fc-button-active { border-top: 2px solid #000 !important; border-left: 2px solid #000 !important; border-right: 2px solid #dfdfdf !important; border-bottom: 2px solid #dfdfdf !important; background-color: #dfdfdf !important; }
+        .fc-event { background-color: #008080 !important; border: 1px solid black !important; border-radius: 0 !important; color: white !important; font-family: 'Courier New', Courier, monospace !important; font-weight: bold; }
+        .fc-toolbar-title { font-family: 'Times New Roman', Times, serif; font-weight: bold; }
+        #calendar { background: white; padding: 10px; border: 1px inset #808080; margin: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-grid">
+        <div class="win95-window">
+            <div class="title-bar"><span>Revenue_Yearly.exe</span><div class="title-bar-buttons"><div class="title-bar-btn">_</div><div class="title-bar-btn">?</div><div class="title-bar-btn">X</div></div></div>
+            <div class="chart-content"><canvas id="revenueChart"></canvas></div>
+        </div>
+
+        <div class="win95-window">
+            <div class="title-bar"><span>Monthly_Demand.exe</span><div class="title-bar-buttons"><div class="title-bar-btn">_</div><div class="title-bar-btn">?</div><div class="title-bar-btn">X</div></div></div>
+            <div class="chart-content"><canvas id="monthlyChart"></canvas></div>
+        </div>
+
+        <div class="win95-window">
+            <div class="title-bar"><span>Products_Top11.exe</span><div class="title-bar-buttons"><div class="title-bar-btn">_</div><div class="title-bar-btn">?</div><div class="title-bar-btn">X</div></div></div>
+            <div class="chart-content"><canvas id="productChart"></canvas></div>
+        </div>
+
+        <div class="win95-window">
+            <div class="title-bar"><span>Customers_Top10.exe</span><div class="title-bar-buttons"><div class="title-bar-btn">_</div><div class="title-bar-btn">?</div><div class="title-bar-btn">X</div></div></div>
+            <div class="chart-content"><canvas id="customerChart"></canvas></div>
+        </div>
+
+        <div class="win95-window full-width">
+            <div class="title-bar"><span>Calendar_1996.exe - Northwind</span><div class="title-bar-buttons"><div class="title-bar-btn">_</div><div class="title-bar-btn">?</div><div class="title-bar-btn">X</div></div></div>
+            <div id='calendar'></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
